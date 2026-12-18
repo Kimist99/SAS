@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-18T17:35:00Z",
+  "_captured_run_id": "r_d8f2852f01ef42a6b3cf13c8094bf853",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "15 rows created in WORK.EBOLAJAN13B",
+    "NOTE: Format AGE1FMT has been output.",
+    "NOTE: PROCEDURE FREQ used",
+    "NOTE: PROCEDURE IMPORT used"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

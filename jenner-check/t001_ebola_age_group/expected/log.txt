@@ -1,0 +1,79 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* sample stand-in for ebolaJan6.csv, written next to the script so PROC IMPORT can read it */
+4          data _null_;
+5            file './ebolaJan6.csv';
+6            put 'Age1,Sex,Country';
+7            put '2,F,Guinea';
+8            put '9,M,Liberia';
+9            put '15,F,Sierra Leone';
+10           put '17,M,Guinea';
+11           put '18,F,Liberia';
+12           put '24,M,Sierra Leone';
+13           put '29,F,Guinea';
+14           put '30,M,Liberia';
+15           put '35,F,Guinea';
+16           put '41,M,Sierra Leone';
+17           put '52,F,Liberia';
+18           put '59,M,Guinea';
+19           put '60,F,Sierra Leone';
+20           put '67,M,Liberia';
+21           put '74,F,Guinea';
+22         run;
+NOTE: Writing to file './ebolaJan6.csv' (/tmp/work/r_d8f2852f01ef42a6b3cf13c8094bf853/ebolaJan6.csv)
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+23         /* SAS practice*/
+24
+25         TITLE "Ebola Data In SAS Sept 2020";
+26         PROC IMPORT DATAFILE = './ebolaJan6.csv'
+27          OUT = work.ebolaJan13b
+28          DBMS = CSV;
+29         RUN;
+15 rows created in WORK.EBOLAJAN13B from ./ebolaJan6.csv.
+NOTE: WORK.EBOLAJAN13B data set was successfully created.
+NOTE: PROCEDURE IMPORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+30
+31         PROC PRINT DATA = EbolaJan13b;
+32         RUN;
+
+NOTE: There were 15 observations read from the data set WORK.EBOLAJAN13B.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+33
+34         PROC FORMAT;
+35         	VALUE Age1Fmt
+36         		 0 - <18 ='YOUTH, age 0-17'
+37         		18 - <30 = 'YOUNG ADULT, age 18-29'
+38          		30 - <60 = 'ADULT, age 30-59'
+39          		60 - high = 'ELDERLY, age 60 +';
+40         RUN;
+NOTE: Format AGE1FMT has been output.
+NOTE: PROCEDURE FORMAT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+41
+42         TITLE "Ebola Statistics BY AGE GROUP";
+43         PROC FREQ DATA= EbolaJan13b;
+44         FORMAT Age1 Age1Fmt.;
+45         RUN;
+NOTE: There were 15 observations read from the data set WORK.EBOLAJAN13B.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

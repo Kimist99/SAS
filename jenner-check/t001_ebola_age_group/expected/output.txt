@@ -1,0 +1,45 @@
+                                              Ebola Data In SAS Sept 2020          17:32 Friday, December 18, 2026     1
+
+                                           Obs    Age1    Sex    Country
+
+                                             1      2      F     Guinea
+                                             2      9      M     Liberia
+                                             3     15      F     Sierra Leone
+                                             4     17      M     Guinea
+                                             5     18      F     Liberia
+                                             6     24      M     Sierra Leone
+                                             7     29      F     Guinea
+                                             8     30      M     Liberia
+                                             9     35      F     Guinea
+                                            10     41      M     Sierra Leone
+                                            11     52      F     Liberia
+                                            12     59      M     Guinea
+                                            13     60      F     Sierra Leone
+                                            14     67      M     Liberia
+                                            15     74      F     Guinea
+
+
+                                             Ebola Statistics BY AGE GROUP         17:32 Friday, December 18, 2026     2
+
+                                                   The FREQ Procedure
+
+                                                                         Cumulative    Cumulative
+                      Age1                      Frequency     Percent     Frequency      Percent
+                      ---------------------------------------------------------------------------
+                      YOUTH, age 0-17                  4       26.67             4        26.67
+                      YOUNG ADULT, age 18-29           3       20.00             7        46.67
+                      ADULT, age 30-59                 5       33.33            12        80.00
+                      ELDERLY, age 60 +                3       20.00            15       100.00
+
+                                                                Cumulative    Cumulative
+                                Sex    Frequency     Percent     Frequency      Percent
+                                --------------------------------------------------------
+                                F             8       53.33             8        53.33
+                                M             7       46.67            15       100.00
+
+                                                                    Cumulative    Cumulative
+                           Country         Frequency     Percent     Frequency      Percent
+                           -----------------------------------------------------------------
+                           Guinea                 6       40.00             6        40.00
+                           Liberia                5       33.33            11        73.33
+                           Sierra Leone           4       26.67            15       100.00

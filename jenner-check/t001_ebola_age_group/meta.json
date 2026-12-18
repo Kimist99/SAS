@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_ebola_age_group",
+  "source_file": "Ebola Statistics By Age Group.sas",
+  "source_blob_sha": "e6f41c773e8806171e792879ce493d168dc2a604",
+  "source_commit": "8d8faf4dbc39c0172bc0b39c4c23179811af3bb3",
+  "notes": "PROC IMPORT / PRINT / FORMAT / FREQ on Ebola age groups; the only edit is the CSV path (/folders/myfolders/ebolaJan6.csv -> ./ebolaJan6.csv); a 15-row stand-in CSV is written by autoexec.sas"
+}
